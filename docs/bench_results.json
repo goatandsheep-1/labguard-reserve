@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-12-24T07:42:17.081138+00:00",
+  "environment": {
+    "python": "3.13.5",
+    "database": "SQLite 3 (WAL mode, BEGIN IMMEDIATE + Optimistic CAS)"
+  },
+  "overbooking_comparison": [
+    {
+      "concurrency": 10,
+      "rounds": 5,
+      "naive_avg_inserted": 10.0,
+      "naive_overbook_rounds": 5,
+      "naive_overbook_rate_pct": 100.0,
+      "locked_avg_inserted": 1.0,
+      "locked_overbook_rounds": 0,
+      "locked_overbook_rate_pct": 0.0,
+      "locked_p50_ms": 61.78,
+      "locked_p95_ms": 192.46,
+      "locked_p99_ms": 205.43
+    },
+    {
+      "concurrency": 20,
+      "rounds": 5,
+      "naive_avg_inserted": 20.0,
+      "naive_overbook_rounds": 5,
+      "naive_overbook_rate_pct": 100.0,
+      "locked_avg_inserted": 1.0,
+      "locked_overbook_rounds": 0,
+      "locked_overbook_rate_pct": 0.0,
+      "locked_p50_ms": 151.2,
+      "locked_p95_ms": 792.05,
+      "locked_p99_ms": 994.07
+    },
+    {
+      "concurrency": 50,
+      "rounds": 5,
+      "naive_avg_inserted": 50.0,
+      "naive_overbook_rounds": 5,
+      "naive_overbook_rate_pct": 100.0,
+      "locked_avg_inserted": 1.0,
+      "locked_overbook_rounds": 0,
+      "locked_overbook_rate_pct": 0.0,
+      "locked_p50_ms": 661.1,
+      "locked_p95_ms": 3067.08,
+      "locked_p99_ms": 3396.29
+    },
+    {
+      "concurrency": 100,
+      "rounds": 5,
+      "naive_avg_inserted": 100.0,
+      "naive_overbook_rounds": 5,
+      "naive_overbook_rate_pct": 100.0,
+      "locked_avg_inserted": 1.0,
+      "locked_overbook_rounds": 0,
+      "locked_overbook_rate_pct": 0.0,
+      "locked_p50_ms": 1905.55,
+      "locked_p95_ms": 5928.3,
+      "locked_p99_ms": 7856.64
+    }
+  ],
+  "api_latency_benchmark": [
+    {
+      "endpoint": "GET /api/v1/instruments",
+      "concurrency": 10,
+      "requests": 10,
+      "success_rate_pct": 100.0,
+      "p50_ms": 52.72,
+      "p95_ms": 59.24,
+      "p99_ms": 60.79,
+      "qps": 160.6
+    },
+    {
+      "endpoint": "GET /api/v1/safety/qualifications/me",
+      "concurrency": 10,
+      "requests": 10,
+      "success_rate_pct": 100.0,
+      "p50_ms": 39.35,
+      "p95_ms": 60.03,
+      "p99_ms": 60.87,
+      "qps": 162.3
+    },
+    {
+      "endpoint": "POST /api/v1/reservations",
+      "concurrency": 10,
+      "requests": 10,
+      "success_rate_pct": 100.0,
+      "p50_ms": 149.54,
+      "p95_ms": 288.62,
+      "p99_ms": 309.14,
+      "qps": 31.0
+    },
+    {
+      "endpoint": "GET /api/v1/instruments",
+      "concurrency": 20,
+      "requests": 20,
+      "success_rate_pct": 100.0,
+      "p50_ms": 60.88,
+      "p95_ms": 88.53,
+      "p99_ms": 89.24,
+      "qps": 216.0
+    },
+    {
+      "endpoint": "GET /api/v1/safety/qualifications/me",
+      "concurrency": 20,
+      "requests": 20,
+      "success_rate_pct": 100.0,
+      "p50_ms": 72.32,
+      "p95_ms": 84.1,
+      "p99_ms": 85.26,
+      "qps": 213.8
+    },
+    {
+      "endpoint": "POST /api/v1/reservations",
+      "concurrency": 20,
+      "requests": 20,
+      "success_rate_pct": 100.0,
+      "p50_ms": 232.45,
+      "p95_ms": 954.35,
+      "p99_ms": 1028.57,
+      "qps": 18.9
+    },
+    {
+      "endpoint": "GET /api/v1/instruments",
+      "concurrency": 50,
+      "requests": 50,
+      "success_rate_pct": 100.0,
+      "p50_ms": 120.8,
+      "p95_ms": 134.87,
+      "p99_ms": 147.87,
+      "qps": 265.3
+    },
+    {
+      "endpoint": "GET /api/v1/safety/qualifications/me",
+      "concurrency": 50,
+      "requests": 50,
+      "success_rate_pct": 100.0,
+      "p50_ms": 137.16,
+      "p95_ms": 178.03,
+      "p99_ms": 186.71,
+      "qps": 239.1
+    },
+    {
+      "endpoint": "POST /api/v1/reservations",
+      "concurrency": 50,
+      "requests": 50,
+      "success_rate_pct": 100.0,
+      "p50_ms": 433.16,
+      "p95_ms": 1135.57,
+      "p99_ms": 1348.93,
+      "qps": 34.8
+    },
+    {
+      "endpoint": "GET /api/v1/instruments",
+      "concurrency": 100,
+      "requests": 100,
+      "success_rate_pct": 100.0,
+      "p50_ms": 177.71,
+      "p95_ms": 220.2,
+      "p99_ms": 239.31,
+      "qps": 267.9
+    },
+    {
+      "endpoint": "GET /api/v1/safety/qualifications/me",
+      "concurrency": 100,
+      "requests": 100,
+      "success_rate_pct": 100.0,
+      "p50_ms": 202.74,
+      "p95_ms": 269.4,
+      "p99_ms": 282.08,
+      "qps": 233.5
+    },
+    {
+      "endpoint": "POST /api/v1/reservations",
+      "concurrency": 100,
+      "requests": 100,
+      "success_rate_pct": 100.0,
+      "p50_ms": 749.6,
+      "p95_ms": 1842.39,
+      "p99_ms": 2261.72,
+      "qps": 41.9
+    }
+  ]
+}

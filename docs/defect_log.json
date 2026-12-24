@@ -1,0 +1,68 @@
+[
+  {
+    "id": "BUG-01",
+    "title": "Alembic 初始化日志配置缺少 qualname 导致迁移命令崩溃",
+    "module": "alembic.ini",
+    "severity": "HIGH",
+    "found_in": "Sprint 4 数据库迁移验证",
+    "root_cause": "alembic.ini 中 [logger_sqlalchemy] 与 [logger_alembic] 节缺失 qualname 键，Python logging.config.fileConfig 抛出 KeyError",
+    "fix": "补齐 qualname = sqlalchemy.engine 与 qualname = alembic 配置项并重新验证 autogenerate + upgrade head",
+    "status": "CLOSED",
+    "owner": "赫英钧"
+  },
+  {
+    "id": "BUG-02",
+    "title": "20/50 并发预约争抢触发 SQLAlchemy 默认连接池上限超时",
+    "module": "backend/app/core/database.py",
+    "severity": "CRITICAL",
+    "found_in": "Sprint 4 高并发单元测试 (test_concurrency.py)",
+    "root_cause": "SQLAlchemy 对文件型 SQLite 默认采用 QueuePool(pool_size=5, max_overflow=10)，仅支持 15 个并发连接；20/50 线程同时 Barrier 发车时引发连接等待超时，全部返回 500",
+    "fix": "对 SQLite 显式切换为 NullPool 并在 begin_write_transaction 中增加针对 locked/busy 的最多 12 次有界随机抖动退避重试",
+    "status": "CLOSED",
+    "owner": "苏宇扬"
+  },
+  {
+    "id": "BUG-03",
+    "title": "故障工单联动测试读取独立 Session 一级缓存导致状态断言失败",
+    "module": "backend/tests/test_tickets_audit.py",
+    "severity": "LOW",
+    "found_in": "Sprint 4 集成测试 (test_tickets_audit.py)",
+    "root_cause": "测试夹具 expire_on_commit=False 且独立于 FastAPI 请求的 db_session 在调用 db_session.get(Instrument, id) 前未刷新缓存，读到旧值 AVAILABLE",
+    "fix": "在跨会话断言数据库更新结果前显式调用 db_session.expire_all()，确保读回最新持久化状态",
+    "status": "CLOSED",
+    "owner": "荣令波"
+  },
+  {
+    "id": "BUG-04",
+    "title": "压测脚本内闭包函数未显式绑定循环变量触发 Ruff B023/F841 告警",
+    "module": "scripts/run_concurrency_bench.py",
+    "severity": "MEDIUM",
+    "found_in": "Sprint 4 Ruff 静态代码检查",
+    "root_cause": "多线程任务函数在循环内直接捕获外层变量 SessN/uid/slot_s 等，且保留未使用的变量 codes 和 base_offset",
+    "fix": "通过默认参数显式绑定当轮变量并移除冗余变量，Ruff 静态检查实现 0 errors",
+    "status": "CLOSED",
+    "owner": "荣令波"
+  },
+  {
+    "id": "BUG-05",
+    "title": "FastAPI 使用已弃用的 @app.on_event('startup') 产生 61 条警告",
+    "module": "backend/app/main.py",
+    "severity": "LOW",
+    "found_in": "Sprint 4 Pytest 警告审查",
+    "root_cause": "新版 FastAPI 已弃用 on_event 生命周期钩子，推荐使用 asynccontextmanager lifespan",
+    "fix": "重构为标准 lifespan 上下文管理器并传入 FastAPI(lifespan=_lifespan)，消除弃用告警",
+    "status": "CLOSED",
+    "owner": "苏宇扬"
+  },
+  {
+    "id": "BUG-06",
+    "title": "并发预约不同时段误报 CONCURRENT_MODIFICATION（ORM 身份映射缓存陈旧）",
+    "module": "backend/app/services/reservation_service.py",
+    "severity": "CRITICAL",
+    "found_in": "Sprint 4 高并发压测实验 B (run_concurrency_bench.py)",
+    "root_cause": "预检查阶段 db.get(Instrument) 将旧 version 缓存在会话 identity map 中，因 expire_on_commit=False，进入 BEGIN IMMEDIATE 排他事务后普通 select(Instrument) 未覆盖内存旧对象，导致不同时段并发请求 CAS 校验失败",
+    "fix": "在排他写事务内查询 Instrument 时附加 .execution_options(populate_existing=True)，强制读取数据库最新提交行与乐观锁版本号",
+    "status": "CLOSED",
+    "owner": "苏宇扬"
+  }
+]

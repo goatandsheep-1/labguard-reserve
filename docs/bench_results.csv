@@ -1,0 +1,13 @@
+﻿endpoint,concurrency,requests,success_rate_pct,p50_ms,p95_ms,p99_ms,qps
+GET /api/v1/instruments,10,10,100.0,52.72,59.24,60.79,160.6
+GET /api/v1/safety/qualifications/me,10,10,100.0,39.35,60.03,60.87,162.3
+POST /api/v1/reservations,10,10,100.0,149.54,288.62,309.14,31.0
+GET /api/v1/instruments,20,20,100.0,60.88,88.53,89.24,216.0
+GET /api/v1/safety/qualifications/me,20,20,100.0,72.32,84.1,85.26,213.8
+POST /api/v1/reservations,20,20,100.0,232.45,954.35,1028.57,18.9
+GET /api/v1/instruments,50,50,100.0,120.8,134.87,147.87,265.3
+GET /api/v1/safety/qualifications/me,50,50,100.0,137.16,178.03,186.71,239.1
+POST /api/v1/reservations,50,50,100.0,433.16,1135.57,1348.93,34.8
+GET /api/v1/instruments,100,100,100.0,177.71,220.2,239.31,267.9
+GET /api/v1/safety/qualifications/me,100,100,100.0,202.74,269.4,282.08,233.5
+POST /api/v1/reservations,100,100,100.0,749.6,1842.39,2261.72,41.9

@@ -1,0 +1,58 @@
+name: LabGuard Reserve CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-ci:
+    name: Backend Lint & Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Run Ruff lint
+        run: ruff check backend/app backend/tests scripts
+
+      - name: Verify Alembic migration
+        run: alembic upgrade head
+
+      - name: Run Pytest with coverage
+        run: pytest backend/tests --cov=backend/app --cov-report=term-missing --cov-fail-under=80 -v
+
+  frontend-ci:
+    name: Frontend Typecheck, Test & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check & Vite build
+        run: npm run build
+
+      - name: Run Vitest unit tests
+        run: npm run test
