@@ -2,7 +2,7 @@
 
 新疆大学智能科学与技术学院《软件工程》课程设计团队项目（2026–2027 学年第 1 学期，智科 24-1）。
 
-- **小组成员（按实际贡献排序）**：苏宇扬（组长）→ 梁一鸣 → 赫英钧 → 荣令波
+- **小组成员（按实际贡献排序）**：苏宇扬 → 梁一鸣 → 赫英钧 → 荣令波
 - **技术栈**：FastAPI + SQLAlchemy 2.0 + Alembic + SQLite WAL（兼容 PostgreSQL） / React 18 + TypeScript + Vite + Tailwind CSS + Recharts
 
 ## 核心特性
